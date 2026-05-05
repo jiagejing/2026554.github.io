@@ -1,0 +1,282 @@
+// app/layout.js
+import './globals.css';
+
+export const metadata = {
+  title: '图书编辑 | 内容策划与出版营销',
+  description: '我做书，也让书被看见',
+};
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="zh-CN">
+      <body className="min-h-screen flex flex-col bg-[#f8f7f4] text-[#0a0a0a] font-sans">
+        <header className="sticky top-0 bg-[#f8f7f4]/95 border-b border-[#e5e5e5] z-50">
+          <div className="max-w-5xl mx-auto px-5 py-4 flex flex-col md:flex-row justify-between items-center gap-3">
+            <a href="/" className="font-serif text-xl">出版作品集</a>
+            <nav className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-[#444]">
+              <a href="/" className="hover:text-black">首页</a>
+              <a href="/about" className="hover:text-black">关于</a>
+              <a href="/books" className="hover:text-black">图书项目</a>
+              <a href="/writing" className="hover:text-black">文案</a>
+              <a href="/design" className="hover:text-black">设计</a>
+              <a href="/visual" className="hover:text-black">影像</a>
+              <a href="/projects" className="hover:text-black">活动</a>
+              <a href="/insights" className="hover:text-black">观点</a>
+              <a href="/contact" className="hover:text-black">联系</a>
+            </nav>
+          </div>
+        </header>
+        <main className="flex-grow">{children}</main>
+        <footer className="border-t border-[#e5e5e5] py-8 text-center text-sm text-[#444]">
+          <p>© 2025 图书编辑作品集</p>
+          <p className="mt-1 font-serif">我做书，也让书被看见</p>
+        </footer>
+      </body>
+    </html>
+  );
+}
+
+// app/globals.css
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  h1, h2, h3, h4, h5 {
+    @apply font-serif tracking-wide font-light;
+  }
+  .container {
+    @apply max-w-5xl mx-auto px-5;
+  }
+  .section {
+    @apply py-16 md:py-24;
+  }
+}
+
+// app/page.js
+export default function Home() {
+  return (
+    <div>
+      <section className="h-[85vh] flex items-center justify-center text-center">
+        <div className="container">
+          <h1 className="text-4xl md:text-5xl font-serif mb-6">图书编辑 / 内容策划 / 出版营销</h1>
+          <p className="text-xl md:text-2xl text-[#444] font-serif">我做书，也让书被看见</p>
+          <div className="w-16 h-px bg-[#e5e5e5] mx-auto mt-10"></div>
+        </div>
+      </section>
+
+      <section className="section container">
+        <h2 className="text-3xl text-center mb-2">代表项目</h2>
+        <div className="w-12 h-px bg-[#e5e5e5] mx-auto mb-12"></div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {[1,2,3].map(i => (
+            <a key={i} href={`/books/book-${i}`} className="group">
+              <div className="aspect-[3/4] bg-gray-100 mb-3 overflow-hidden"></div>
+              <h3 className="font-serif text-lg mb-1">图书项目 {i}</h3>
+              <p className="text-sm text-[#444]">内容策划与编辑出版</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+// app/about/page.js
+export default function About() {
+  return (
+    <section className="section container">
+      <h2 className="text-3xl text-center mb-2">关于我</h2>
+      <div className="w-12 h-px bg-[#e5e5e5] mx-auto mb-12"></div>
+      <div className="grid md:grid-cols-2 gap-12 items-center">
+        <div className="aspect-[3/4] bg-gray-100"></div>
+        <div className="space-y-6 text-base md:text-lg leading-loose">
+          <p>我是一名图书编辑，专注文学、哲学与心理类书籍的策划、编辑与传播。</p>
+          <p>我相信一本书的生命，始于内容，成于编辑，终于被看见。</p>
+          <div className="mt-6">
+            <p className="font-medium mb-2">专业领域</p>
+            <p>图书编辑｜内容策划｜出版营销｜活动执行｜视觉物料｜摄影剪辑</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// app/books/page.js
+export default function Books() {
+  return (
+    <section className="section container">
+      <h2 className="text-3xl text-center mb-2">图书项目</h2>
+      <div className="w-12 h-px bg-[#e5e5e5] mx-auto mb-12"></div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+        {[1,2,3,4,5].map(i => (
+          <a key={i} href={`/books/book-${i}`} className="group">
+            <div className="aspect-[3/4] bg-gray-100 mb-3"></div>
+            <h3 className="font-serif text-lg">图书标题 {i}</h3>
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+// app/books/[slug]/page.js
+export default function BookDetail({ params }) {
+  return (
+    <section className="section container">
+      <div className="grid md:grid-cols-2 gap-12">
+        <div className="aspect-[3/4] bg-gray-100"></div>
+        <div>
+          <h1 className="text-3xl font-serif mb-3">图书标题</h1>
+          <p className="text-sm text-[#444] mb-4">角色：策划 / 责编 / 营销</p>
+          <p className="mb-6">当代散文精品集，专注文字质感与阅读体验。</p>
+          <div className="mb-4">
+            <p className="font-medium mb-2">工作内容</p>
+            <ul className="list-disc pl-5 space-y-1">
+              <li>选题策划</li><li>三审三校</li><li>装帧统筹</li><li>全平台营销</li>
+            </ul>
+          </div>
+          <p className="font-medium">项目成果：上市2周加印，豆瓣8.2分</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// app/writing/page.js
+'use client';
+import { useState } from 'react';
+export default function Writing() {
+  const items = [
+    { id:1, title:"新书上市文案", desc:"小红书+公众号传播", content:"完整文案内容展示" },
+    { id:2, title:"独立书店书单", desc:"12本文学深度推荐", content:"书单全文展示" },
+  ];
+  return (
+    <section className="section container max-w-2xl">
+      <h2 className="text-3xl text-center mb-2">文案与内容</h2>
+      <div className="w-12 h-px bg-[#e5e5e5] mx-auto mb-12"></div>
+      {items.map(w => (
+        <div key={w.id} className="border-b border-[#e5e5e5] py-4">
+          <div onClick={() => document.getElementById(`w${w.id}`).classList.toggle('hidden')} className="flex justify-between cursor-pointer">
+            <h3 className="font-serif text-lg">{w.title}</h3>
+            <span className="text-sm text-[#444]">展开/收起</span>
+          </div>
+          <p className="text-sm text-[#444] mt-1">{w.desc}</p>
+          <div id={`w${w.id}`} className="hidden mt-3">{w.content}</div>
+        </div>
+      ))}
+    </section>
+  );
+}
+
+// app/design/page.js
+'use client';
+import { useState } from 'react';
+export default function Design() {
+  const imgs = [1,2,3,4,5];
+  const [show, setShow] = useState(false);
+  return (
+    <section className="section container">
+      <h2 className="text-3xl text-center mb-2">设计作品</h2>
+      <div className="w-12 h-px bg-[#e5e5e5] mx-auto mb-12"></div>
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+        {imgs.map(i => <div key={i} onClick={() => setShow(true)} className="aspect-square bg-gray-100 cursor-pointer"></div>)}
+      </div>
+      {show && <div className="fixed inset-0 bg-black/90 z-50" onClick={() => setShow(false)}></div>}
+    </section>
+  );
+}
+
+// app/visual/page.js
+export default function Visual() {
+  return (
+    <section className="section container">
+      <h2 className="text-3xl text-center mb-2">摄影与视频</h2>
+      <div className="w-12 h-px bg-[#e5e5e5] mx-auto mb-12"></div>
+      <div className="grid grid-cols-2 gap-4">
+        {[1,2,3,4].map(i => <div key={i} className="aspect-square bg-gray-100"></div>)}
+      </div>
+      <div className="mt-12">
+        <h3 className="text-xl font-serif mb-4 text-center">视频作品</h3>
+        <div className="w-full aspect-video bg-gray-100"></div>
+      </div>
+    </section>
+  );
+}
+
+// app/projects/page.js
+export default function Projects() {
+  return (
+    <section className="section container">
+      <h2 className="text-3xl text-center mb-2">项目与活动</h2>
+      <div className="w-12 h-px bg-[#e5e5e5] mx-auto mb-12"></div>
+      <div className="grid md:grid-cols-2 gap-6">
+        {[1,2].map(i => (
+          <div key={i} className="border border-[#e5e5e5] p-5">
+            <div className="h-48 bg-gray-100 mb-3"></div>
+            <h3 className="font-serif text-lg mb-1">图书市集 / 分享会 {i}</h3>
+            <p className="text-xs text-[#444]">2025 · 策划 / 主持</p>
+            <p className="mt-2 text-sm">城市出版机构联动，现场阅读与分享</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+// app/insights/page.js
+export default function Insights() {
+  const posts = [
+    { id:1, title:"编辑如何参与一本书的营销", desc:"编辑视角的内容传播逻辑" },
+    { id:2, title:"好书的编辑标准", desc:"内容、结构与文字质感" },
+  ];
+  return (
+    <section className="section container max-w-3xl">
+      <h2 className="text-3xl text-center mb-2">方法与观点</h2>
+      <div className="w-12 h-px bg-[#e5e5e5] mx-auto mb-12"></div>
+      {posts.map(p => (
+        <div key={p.id} className="border-b border-[#e5e5e5] py-5">
+          <h3 className="font-serif text-xl mb-1">{p.title}</h3>
+          <p className="text-[#444] text-sm">{p.desc}</p>
+        </div>
+      ))}
+    </section>
+  );
+}
+
+// app/contact/page.js
+export default function Contact() {
+  return (
+    <section className="section container max-w-xl text-center">
+      <h2 className="text-3xl mb-2">联系我</h2>
+      <div className="w-12 h-px bg-[#e5e5e5] mx-auto mb-12"></div>
+      <div className="space-y-4 text-lg">
+        <p>邮箱：youremail@example.com</p>
+        <p>小红书：@出版编辑日记</p>
+      </div>
+      <div className="mt-12 border border-[#e5e5e5] p-6">
+        <p className="mb-4 font-serif">留言</p>
+        <input placeholder="姓名" className="w-full border-b border-[#e5e5e5] p-2 mb-4 bg-transparent" />
+        <textarea placeholder="内容" className="w-full border border-[#e5e5e5] p-3 h-32 mb-4 bg-transparent"></textarea>
+        <button className="border border-black px-5 py-2 hover:bg-black hover:text-white transition-colors">发送</button>
+      </div>
+    </section>
+  );
+}
+
+// tailwind.config.js
+module.exports = {
+  content: [
+    './app/**/*.{js,ts,jsx,tsx}',
+  ],
+  theme: {
+    extend: {
+      fontFamily: {
+        serif: ['Georgia', 'serif'],
+        sans: ['system-ui', 'sans-serif'],
+      },
+    },
+  },
+  plugins: [],
+};
